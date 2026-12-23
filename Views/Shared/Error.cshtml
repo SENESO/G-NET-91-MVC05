@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="card-r confirm-card">
+    <div class="confirm-icon"><i class="bi bi-exclamation-triangle"></i></div>
+    <h2>An error occurred while processing your request.</h2>
+    @if (Model.ShowRequestId)
+    {
+        <p>Request ID: <code>@Model.RequestId</code></p>
+    }
+    <a class="btn-r btn-primary-r" asp-controller="Home" asp-action="Index">Back to dashboard</a>
+</div>

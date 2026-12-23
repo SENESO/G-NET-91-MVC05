@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="hero card-r card-pad" style="margin-bottom:22px">
+    <h1>Route Gym Management</h1>
+    <p>Members, trainers, plans, memberships and sessions in one place.</p>
+    <div class="hero-actions" style="margin-top:16px">
+        <a class="btn-r light" asp-controller="Member" asp-action="Create"><i class="bi bi-person-plus"></i> Add member</a>
+        <a class="btn-r glass" asp-controller="Membership" asp-action="Create"><i class="bi bi-card-checklist"></i> New membership</a>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi card-r">
+        <div class="kpi-icon"><i class="bi bi-people"></i></div>
+        <div><div class="kpi-value">@ViewBag.MembersCount</div><div class="kpi-label">Members</div></div>
+    </div>
+    <div class="kpi card-r">
+        <div class="kpi-icon info"><i class="bi bi-person-badge"></i></div>
+        <div><div class="kpi-value">@ViewBag.TrainersCount</div><div class="kpi-label">Trainers</div></div>
+    </div>
+    <div class="kpi card-r">
+        <div class="kpi-icon ok"><i class="bi bi-tags"></i></div>
+        <div><div class="kpi-value">@ViewBag.PlansCount</div><div class="kpi-label">Plans</div></div>
+    </div>
+    <div class="kpi card-r">
+        <div class="kpi-icon"><i class="bi bi-calendar3"></i></div>
+        <div><div class="kpi-value">@ViewBag.SessionsCount</div><div class="kpi-label">Sessions</div></div>
+    </div>
+    <div class="kpi card-r">
+        <div class="kpi-icon info"><i class="bi bi-card-checklist"></i></div>
+        <div><div class="kpi-value">@ViewBag.ActiveMembershipsCount</div><div class="kpi-label">Active memberships</div></div>
+    </div>
+</div>
+
+<div class="card-r card-pad">
+    <div class="card-head"><h2>Quick actions</h2></div>
+    <div class="quick">
+        <a asp-controller="Member" asp-action="Index"><i class="bi bi-people"></i> Members</a>
+        <a asp-controller="Trainer" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
+        <a asp-controller="Plan" asp-action="Index"><i class="bi bi-tags"></i> Plans</a>
+        <a asp-controller="Membership" asp-action="Index"><i class="bi bi-card-checklist"></i> Memberships</a>
+        <a asp-controller="Session" asp-action="Index"><i class="bi bi-calendar3"></i> Sessions</a>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@model UpdatePlanViewModel
+@{
+    ViewData["Title"] = "Edit plan";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit plan</h1>
+        <p class="page-sub">Update <strong>@Model.Name</strong>. The name can't be changed.</p>
+    </div>
+</div>
+
+<form asp-action="Edit" method="post" class="card-r form-card">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Plan info</h2>
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="input-r" readonly />
+            </div>
+            <div class="field">
+                <label asp-for="Price"></label>
+                <input asp-for="Price" class="input-r" />
+                <span asp-validation-for="Price" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="DurationDays"></label>
+                <input asp-for="DurationDays" class="input-r" />
+                <span asp-validation-for="DurationDays" class="field-error"></span>
+            </div>
+            <div class="field full">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r" rows="3"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save changes</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

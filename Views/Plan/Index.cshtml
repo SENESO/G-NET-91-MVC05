@@ -1,0 +1,42 @@
+@model IEnumerable<PlanViewModel>
+@{
+    ViewData["Title"] = "Plans";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Plans</h1>
+        <p class="page-sub">Membership plans members can subscribe to. Deactivate a plan to stop selling it.</p>
+    </div>
+</div>
+
+<div class="grid-cards">
+    @foreach (var plan in Model)
+    {
+        <div class="card-r plan-card @(plan.IsActive ? "" : "inactive")">
+            <div>
+                <h2 class="plan-name">@plan.Name</h2>
+                @if (plan.IsActive)
+                {
+                    <span class="badge-r badge-ok">Active</span>
+                }
+                else
+                {
+                    <span class="badge-r badge-mute">Inactive</span>
+                }
+            </div>
+            <div class="plan-price">@plan.Price.ToString("N0")<small>EGP</small></div>
+            <p class="plan-desc">@plan.Description</p>
+            <div class="plan-meta"><i class="bi bi-calendar3"></i> @plan.PlanType · @plan.DurationDays days</div>
+            <div class="card-foot">
+                <a class="btn-r btn-outline-r btn-sm-r" asp-action="Details" asp-route-id="@plan.Id"><i class="bi bi-eye"></i> View</a>
+                <a class="btn-r btn-outline-r btn-sm-r" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
+                <form asp-action="ToggleStatus" asp-route-id="@plan.Id" method="post" style="flex:1;display:flex">
+                    <button type="submit" class="btn-r @(plan.IsActive ? "btn-soft-danger" : "btn-soft-ok") btn-sm-r" style="flex:1">
+                        @(plan.IsActive ? "Deactivate" : "Activate")
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,79 @@
+@model IEnumerable<SessionViewModel>
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Sessions</h1>
+        <p class="page-sub">Gym classes run by trainers, with a capacity and a time range.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-plus-lg"></i> New session</a>
+    </div>
+</div>
+
+<div class="card-r">
+    @if (!Model.Any())
+    {
+        <div class="empty">
+            <div class="empty-icon"><i class="bi bi-calendar3"></i></div>
+            <h3>No sessions yet</h3>
+            <p>Schedule a session with a trainer to see it here.</p>
+            <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-plus-lg"></i> New session</a>
+        </div>
+    }
+    else
+    {
+        <div class="toolbar">
+            <div class="search">
+                <i class="bi bi-search"></i>
+                <input type="search" placeholder="Search by description or trainer" data-search="#sessions-body" aria-label="Search sessions" />
+            </div>
+            <span class="count-pill">@Model.Count() sessions</span>
+        </div>
+        <div class="table-wrap">
+            <table class="table-r">
+                <thead>
+                    <tr>
+                        <th>Session</th>
+                        <th>Trainer</th>
+                        <th>Starts</th>
+                        <th>Ends</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="sessions-body">
+                    @foreach (var item in Model)
+                    {
+                        <tr data-search-item>
+                            <td><a class="person-name" asp-action="Details" asp-route-id="@item.Id">@item.Description</a></td>
+                            <td><a asp-controller="Trainer" asp-action="Details" asp-route-id="@item.TrainerId">@item.TrainerName</a></td>
+                            <td class="muted">@item.StartDate.ToString("d MMM yyyy, h:mm tt")</td>
+                            <td class="muted">@item.EndDate.ToString("d MMM yyyy, h:mm tt")</td>
+                            <td>@item.Capacity</td>
+                            <td>
+                                @{
+                                    var css = item.Status switch
+                                    {
+                                        "Upcoming" => "badge-info",
+                                        "Ongoing" => "badge-ok",
+                                        _ => "badge-mute"
+                                    };
+                                }
+                                <span class="badge-r @css">@item.Status</span>
+                            </td>
+                            <td class="actions">
+                                <a class="icon-btn" asp-action="Details" asp-route-id="@item.Id" title="View"><i class="bi bi-eye"></i></a>
+                                <a class="icon-btn" asp-action="Edit" asp-route-id="@item.Id" title="Edit"><i class="bi bi-pencil"></i></a>
+                                <a class="icon-btn danger" asp-action="Delete" asp-route-id="@item.Id" title="Delete"><i class="bi bi-trash3"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

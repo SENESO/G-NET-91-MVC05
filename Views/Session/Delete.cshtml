@@ -1,0 +1,30 @@
+@model SessionViewModel
+@{
+    ViewData["Title"] = "Delete session";
+}
+
+<div class="card-r confirm-card">
+    <div class="confirm-icon"><i class="bi bi-trash3"></i></div>
+    <h2>Delete this session?</h2>
+    <p>This can't be undone.</p>
+
+    <div class="confirm-summary">
+        <div>
+            <div class="fw-800">@Model.Description</div>
+            <div class="muted" style="font-size:13.5px">@Model.TrainerName · @Model.StartDate.ToString("d MMM yyyy, h:mm tt") · @Model.Status</div>
+        </div>
+    </div>
+
+    @if (Model.Status == "Ongoing")
+    {
+        <div class="callout danger" style="text-align:left;margin-bottom:22px">
+            <i class="bi bi-exclamation-triangle"></i>
+            <div>This session is ongoing, so the delete will be refused.</div>
+        </div>
+    }
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="confirm-actions">
+        <a class="btn-r btn-outline-r" asp-action="Details" asp-route-id="@Model.Id">Keep session</a>
+        <button type="submit" class="btn-r btn-danger-r"><i class="bi bi-trash3"></i> Delete</button>
+    </form>
+</div>
